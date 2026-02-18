@@ -16,7 +16,8 @@ export async function applyToJob(token, _, jobData) {
 
     // 3. Upload the resume file to the 'resumes' storage bucket
     const { error: storageError } = await supabase
-        .storage("resumes")
+        .storage
+        .from("resumes")
         // The second argument `jobData.resume` is the file content.
         .upload(fileName, jobData.resume);
 
@@ -30,20 +31,36 @@ export async function applyToJob(token, _, jobData) {
     const resume = `${supabaseUrl}/storage/v1/object/public/resumes/${fileName}`;
 
     // 6. Insert the application data (including the public resume URL) into the 'applications' table
-    const { data, error } = await supabase.from("applications").insert([
-        {
-            // Spread all application data (like job_id, candidate_id, etc.)
-            ...jobData,
-            // Overwrite or add the 'resume' field with the public URL
-            resume,
-        }
-    ])
+    // Explicitly construct the insert object with only valid database columns
+    const insertData = {
+        job_id: jobData.job_id,
+        candidate_id: jobData.candidate_id,
+        name: jobData.name,
+        status: jobData.status,
+        resume: resume,
+    };
+    
+    // Conditionally add optional fields if they exist in jobData
+    if (jobData.experiance !== undefined) insertData.experiance = jobData.experiance;
+    if (jobData.skills !== undefined) insertData.skills = jobData.skills;
+    if (jobData.education !== undefined) insertData.education = jobData.education;
+    
+    const { data, error } = await supabase.from("applications").insert([insertData])
         // Request the newly inserted record(s) back
         .select();
 
     // 7. Handle errors during the database insertion
     if (error) {
         console.error("Error Submitting Application:", error);
+        // If the error is about missing columns, provide helpful message
+        if (error.message && error.message.includes("column")) {
+            console.error("Database schema issue: The 'applications' table is missing required columns.");
+            console.error("Required columns: experience, skills, education");
+            console.error("Please add these columns to your Supabase 'applications' table:");
+            console.error("- experience: integer or numeric");
+            console.error("- skills: text or varchar");
+            console.error("- education: text or varchar");
+        }
         return null;
     }
     // 8. Return the inserted application data

@@ -1,5 +1,5 @@
 import { useUser } from "@clerk/clerk-react";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { BarLoader } from "react-spinners";
 import { Button } from "../components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -17,12 +17,16 @@ const OnboardingPage = () => {
    * Handles the selection of a user role.
    * * It updates the user's `unsafeMetadata` in Clerk and redirects them.
    */
+  const navigateUser = (currRole) => {
+    navigate(currRole === "recruiter" ? "/post-job" : "/jobs");
+  };
   const handleRoleSelection = async (role) => {
     await user
       .update({ unsafeMetadata: { role } }) //update user metadata in clerk
       .then(() => {
         console.log(`Role updated to: ${role}`);
-        navigate(role === "recruiter" ? "/post-job" : "/jobs");
+        // navigate(role === "recruiter" ? "/post-job" : "/jobs");
+        navigateUser(role);
       })
       .catch((err) => {
         console.error("Error updating role:", err);
@@ -34,12 +38,11 @@ const OnboardingPage = () => {
    */
   useEffect(() => {
     if (user?.unsafeMetadata?.role) {
-      navigate(
-        // Navigate to the job posting page for recruiters, or the jobs list for candidates
-        user?.unsafeMetadata?.role === "recruiter" ? "/post-job" : "/jobs"
-      );
+      // Navigate to the job posting page for recruiters, or the jobs list for candidates
+      // user?.unsafeMetadata?.role === "recruiter" ? "/post-job" : "/jobs"
+      navigateUser(user.unsafeMetadata.role);
     }
-  });
+  },[user]);
   // Display a loading spinner while the user data is being fetched by Clerk.
   if (!isLoaded) {
     return <BarLoader className="mb-4" width={"100%"} color="#36d7b7" />;
@@ -47,8 +50,8 @@ const OnboardingPage = () => {
 
   // Main component rendering the role selection interface.
   return (
-    <div className="flex flex-col items-center justify-center mt-32">
-      <h2 className="gradient-title font-extrabold">I am a...</h2>
+    <div className="flex flex-col items-center justify-center mt-40">
+      <h2 className="text-gray-300 font-extrabold text-7xl sm:text-8xl tracking-tighter">I am a...</h2>
       <div className="mt-16 grid grid-cols-2 gap-4 w-full md:px-40">
         {/* Button for selecting the 'Candidate' role */}
         <Button

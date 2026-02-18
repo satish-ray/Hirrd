@@ -1,4 +1,3 @@
-import "./App.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import OnboardingPage from "./pages/onboarding";
 import LandingPage from "./pages/landing";
@@ -10,6 +9,8 @@ import MyJobPage from "./pages/my_jobs";
 import JobListingPage from "./pages/job_listing";
 import { ThemeProvider } from "./theme-provider";
 import ProtectedRoute from "./components/protected-routes";
+import "./App.css";
+
 const router = createBrowserRouter([
   {
     element: <AppLayout />,
@@ -70,6 +71,7 @@ const router = createBrowserRouter([
     ],
   },
 ]);
+
 function App() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">

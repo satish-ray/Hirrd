@@ -1,7 +1,7 @@
-import { Button } from "./button";
-import { Input } from "./input";
-import { Label } from "./label";
-import { RadioGroup, RadioGroupItem } from "./radio-group";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 import {
   Drawer,
   DrawerClose,
@@ -11,16 +11,16 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "./drawer";
+} from "./ui/drawer";
 import z from "zod";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import useFetch from "../../hooks/use-fetch";
-import { applyToJob } from "../../api/apiApplications";
+import useFetch from "../hooks/use-fetch";
+import { applyToJob } from "../api/apiApplications";
 import { BarLoader } from "react-spinners";
 
 const schema = z.object({
-  experience: z
+  experiance: z
     .number()
     .min(0, { error: "Experience must be at least 0" })
     .int(),
@@ -59,11 +59,11 @@ const ApplyJobDrawer = ({ user, job, applied = false, fetchJob }) => {
   const {
     loading: lodingApply,
     error: errorApply,
-    fn = fnApply,
+    fn : fnApply,
   } = useFetch(applyToJob);
 
   const onSubmit = (data) => {
-    fn({
+    fnApply({
       ...data,
       job_id: job.id,
       candidate_id: user.id,
@@ -104,10 +104,10 @@ const ApplyJobDrawer = ({ user, job, applied = false, fetchJob }) => {
             type="number"
             placeholder="Year of Experience"
             className="flex-1"
-            {...register("experience", { valueAsNumber: true })}
+            {...register("experiance", { valueAsNumber: true })}
           />
-          {errors.experience && (
-            <p className="text-red-500">{errors.experience.error}</p>
+          {errors.expariance && (
+            <p className="text-red-500">{errors.experiance.message}</p>
           )}
           <Input
             type="text"
@@ -116,7 +116,7 @@ const ApplyJobDrawer = ({ user, job, applied = false, fetchJob }) => {
             {...register("skills")}
           />
           {errors.skills && (
-            <p className="text-red-500">{errors.skills.error}</p>
+            <p className="text-red-500">{errors.skills.message}</p>
           )}
 
           <Controller
@@ -140,7 +140,7 @@ const ApplyJobDrawer = ({ user, job, applied = false, fetchJob }) => {
             )}
           />
           {errors.education && (
-            <p className="text-red-500">{errors.education.error}</p>
+            <p className="text-red-500">{errors.education.message}</p>
           )}
           <Input
             type="file"
@@ -149,11 +149,11 @@ const ApplyJobDrawer = ({ user, job, applied = false, fetchJob }) => {
             {...register("resume")}
           />
           {errors.resume && (
-            <p className="text-red-500">{errors.resume.error}</p>
+            <p className="text-red-500">{errors.resume.message}</p>
           )}
           {/* //error come from server */}
-          {errorApply?.error && (
-            <p className="text-red-500">{errorApply.error}</p>
+          {errorApply && (
+            <p className="text-red-500">{errorApply.message || String(errorApply)}</p>
           )}
           {lodingApply && <BarLoader width={"100%"} color="#36d7b7" />}
           <Button type="submit" variant="blue" size="lg">

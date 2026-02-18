@@ -31,7 +31,7 @@ export async function addNewCompany(token, _, companyData) {
         .upload(fileName, companyData.logo);
 
     if (storageError) {
-        console.error("Error uploading Company Logo:", error);
+        console.error("Error uploading Company Logo:", storageError);
         return null;
     }
 

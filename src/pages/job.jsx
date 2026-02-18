@@ -1,4 +1,4 @@
-import { React, useEffect } from "react";
+import {  useEffect } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { useParams } from "react-router-dom";
 import { getSingleJob, updateHirirngStatus } from "../api/apiJobs";
@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import ApplyJobDrawer from "../components/ui/apply-job";
+import ApplyJobDrawer from "../components/apply-job";
 import ApplicationCard from "../components/application-card"
 
 const JobPage = () => {

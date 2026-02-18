@@ -103,13 +103,14 @@ const PostJobPage = () => {
           <p className="text-red-500">{errors.description.error}</p>
         )}
 
-        <div className="flex gap-4 width={'100%'} sm:gap-6 items-center ">
+        {/* <div className="flex gap-4  sm:gap-6 items-center flex-2 sm:flex-row "> */}
+        <div className="flex flex-col gap-4 sm:gap-6 sm:flex-row sm:items-start">
           <Controller
             name="location"
             control={control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange} className="flex flex-1">
-                <SelectTrigger>
+                <SelectTrigger className="sm:flex-1">
                   <SelectValue placeholder="Job Location" />
                 </SelectTrigger>
                 <SelectContent>
@@ -129,7 +130,7 @@ const PostJobPage = () => {
             control={control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange} className="flex flex-1">
-                <SelectTrigger>
+                <SelectTrigger className="sm:flex-1">
                   <SelectValue placeholder="Company">
                     {field.value
                       ? companies?.find((com) => com.id === Number(field.value))
@@ -149,7 +150,7 @@ const PostJobPage = () => {
               </Select>
             )}
           />
-          <AddCompanyDrawer fetchCompanies={fnCompanies} className="flex flex-1"/>
+          <AddCompanyDrawer fetchCompanies={fnCompanies} className="sm:flex-1"/>
         </div>
         {errors.location && (
           <p className="text-red-500">{errors.location.message}</p>

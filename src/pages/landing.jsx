@@ -20,8 +20,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-
+} from "../components/ui/accordion";
 
 const LandingPage = () => {
   return (
@@ -39,23 +38,20 @@ const LandingPage = () => {
         </p>
       </section>
       <div className="flex gap-6 justify-center">
-        <Link to="/jobs">
+        <Link to={"/jobs"}>
           <Button variant="blue" size="xl">
             Find Jobs
           </Button>
         </Link>
-        <Link to="/post-job">
+        <Link to={"/post-job"}>
           <Button size="xl" variant="destructive">
-            Post a Jobs
+            Post a Job
           </Button>
         </Link>
       </div>
 
       {/* carousel */}
-      <Carousel
-        plugins={[Autoplay({ delay: 2000})]}
-        className="w-full py-10"
-      >
+      <Carousel plugins={[Autoplay({ delay: 2000 })]} className="w-full py-10">
         <CarouselContent className="flex gap-5 sm:gap-20 items-center">
           {companies.map(({ name, id, path }) => {
             return (
@@ -68,7 +64,6 @@ const LandingPage = () => {
               </CarouselItem>
             );
           })}
-          ;
         </CarouselContent>
       </Carousel>
       {/* banner */}
@@ -94,15 +89,15 @@ const LandingPage = () => {
         </Card>
       </section>
       {/*accordian*/}
-    <Accordion type="single" className="w-full">
+      <Accordion type="single" className="w-full">
         {faqs.map((faq, index) => {
-          return(
-          <AccordionItem key={index} value={`item-${index + 1}`}>
-            <AccordionTrigger>{faq.question}</AccordionTrigger>
-            <AccordionContent>{faq.answer}</AccordionContent>
-          </AccordionItem>
+          return (
+            <AccordionItem key={index} value={`item-${index + 1}`}>
+              <AccordionTrigger>{faq.question}</AccordionTrigger>
+              <AccordionContent>{faq.answer}</AccordionContent>
+            </AccordionItem>
           );
-})}
+        })}
       </Accordion>
     </main>
   );

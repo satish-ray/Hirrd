@@ -48,7 +48,7 @@ const Header = () => {
       {/* Navigation Bar */}
       <nav className="py-4 flex justify-between items-center">
         {/* Logo Link (currently links to the root of the app) */}
-        <Link>
+        <Link to={"/"}>
           <img src="logo.png" alt="" className="h-20" />
         </Link>
 
@@ -65,7 +65,7 @@ const Header = () => {
           <SignedIn>
             {/* Conditional rendering for Recruiters: Show 'Post a Job' button */}
             {user?.unsafeMetadata?.role === "recruiter" && (
-              <Link to="/post-job">
+              <Link to={"/post-job"}>
                 <Button variant="destructive" className="rounded-full">
                   <PenBox size={20} className="mr-2" /> Post a Job
                 </Button>
@@ -89,7 +89,7 @@ const Header = () => {
                 <UserButton.Link
                   label="Saved Jobs"
                   labelIcon={<Heart size={15} />}
-                  href="/saved-jobs" // Link for job seekers' saved jobs
+                  href="/saved-jobs" // Link for candidate, saved jobs
                 />
               </UserButton.MenuItems>
             </UserButton>
